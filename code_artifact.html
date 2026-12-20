@@ -1,0 +1,714 @@
+<!DOCTYPE html>
+<html lang="ru" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Кафе «Миг» — вкусные моменты в сердце Коврова</title>
+    <!-- Подключение шрифтов с поддержкой кириллицы -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        cream: '#FAF6F0',
+                        creamDark: '#F2EAE0',
+                        espresso: '#231B16',
+                        espressoLight: '#312620',
+                        amberGold: '#C68B4C',
+                        amberDark: '#B07234',
+                        mutedText: '#6E5F55'
+                    },
+                    fontFamily: {
+                        serif: ['"Cormorant Garamond"', 'Georgia', 'serif'],
+                        sans: ['"Montserrat"', 'system-ui', 'sans-serif']
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Плавные анимации и декоративные элементы */
+        .photo-placeholder {
+            background: repeating-linear-gradient(
+                -45deg,
+                rgba(198, 139, 76, 0.04),
+                rgba(198, 139, 76, 0.04) 12px,
+                rgba(198, 139, 76, 0.08) 12px,
+                rgba(198, 139, 76, 0.08) 24px
+            );
+            transition: all 0.35s ease;
+        }
+        .photo-placeholder:hover {
+            border-color: #C68B4C;
+            background-color: rgba(198, 139, 76, 0.07);
+            transform: translateY(-2px);
+        }
+        .photo-placeholder-dark {
+            background: repeating-linear-gradient(
+                -45deg,
+                rgba(198, 139, 76, 0.06),
+                rgba(198, 139, 76, 0.06) 12px,
+                rgba(255, 255, 255, 0.02) 12px,
+                rgba(255, 255, 255, 0.02) 24px
+            );
+            transition: all 0.35s ease;
+        }
+        .photo-placeholder-dark:hover {
+            border-color: #C68B4C;
+            background-color: rgba(198, 139, 76, 0.1);
+        }
+        .tab-btn.active {
+            background-color: #C68B4C;
+            color: #FFFFFF;
+            border-color: #C68B4C;
+            box-shadow: 0 8px 20px -6px rgba(198, 139, 76, 0.55);
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(8px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .animate-fade-in {
+            animation: fadeIn 0.35s ease forwards;
+        }
+    </style>
+</head>
+<body class="bg-cream text-espresso font-sans antialiased selection:bg-amberGold selection:text-white overflow-x-hidden">
+
+    <!-- 1. Фиксированная шапка -->
+    <header id="header" class="fixed top-0 left-0 right-0 z-50 bg-espresso/95 backdrop-blur-md border-b border-amberGold/20 transition-all duration-300">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-20">
+                <!-- Логотип -->
+                <a href="#hero" class="flex items-center gap-3 group">
+                    <div class="w-10 h-10 rounded-full border border-amberGold/70 flex items-center justify-center bg-espressoLight group-hover:bg-amberGold/20 transition-colors">
+                        <span class="font-serif text-xl font-bold text-amberGold tracking-wider">М</span>
+                    </div>
+                    <div class="flex flex-col leading-none">
+                        <span class="font-serif text-2xl sm:text-3xl font-bold tracking-[0.2em] text-cream uppercase">МИГ</span>
+                        <span class="text-[10px] tracking-[0.22em] text-amberGold uppercase mt-0.5">кафе • ковров</span>
+                    </div>
+                </a>
+
+                <!-- Навигация (Desktop) -->
+                <nav class="hidden lg:flex items-center gap-8 text-sm font-medium text-cream/85">
+                    <a href="#about" class="hover:text-amberGold transition-colors">О нас</a>
+                    <a href="#menu" class="hover:text-amberGold transition-colors">Меню</a>
+                    <a href="#banquet" class="hover:text-amberGold transition-colors">Банкеты</a>
+                    <a href="#gallery" class="hover:text-amberGold transition-colors">Галерея</a>
+                    <a href="#contacts" class="hover:text-amberGold transition-colors">Контакты</a>
+                </nav>
+
+                <!-- Кнопка бронирования + бургер -->
+                <div class="flex items-center gap-3">
+                    <a href="#booking" class="hidden sm:inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-amberGold hover:bg-amberDark text-white text-sm font-semibold shadow-lg shadow-amberGold/20 transition-all duration-200 hover:-translate-y-0.5">
+                        Забронировать столик
+                    </a>
+                    <!-- Кнопка мобильного меню -->
+                    <button id="mobileMenuBtn" type="button" aria-label="Открыть меню" class="lg:hidden p-2.5 rounded-xl border border-amberGold/30 text-cream hover:bg-espressoLight transition-colors">
+                        <svg id="burgerIcon" class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M4 7h16M4 12h16M4 17h16"/>
+                        </svg>
+                        <svg id="closeIcon" class="w-6 h-6 hidden" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/>
+                        </svg>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Мобильное меню -->
+        <div id="mobileMenu" class="hidden lg:hidden bg-espressoLight border-t border-amberGold/20 px-4 pt-4 pb-6 shadow-2xl">
+            <nav class="flex flex-col space-y-3 text-base text-cream/90">
+                <a href="#about" class="mobile-link py-2 px-3 rounded-lg hover:bg-espresso/60 hover:text-amberGold transition-colors">О нас</a>
+                <a href="#menu" class="mobile-link py-2 px-3 rounded-lg hover:bg-espresso/60 hover:text-amberGold transition-colors">Меню</a>
+                <a href="#banquet" class="mobile-link py-2 px-3 rounded-lg hover:bg-espresso/60 hover:text-amberGold transition-colors">Банкеты</a>
+                <a href="#gallery" class="mobile-link py-2 px-3 rounded-lg hover:bg-espresso/60 hover:text-amberGold transition-colors">Галерея</a>
+                <a href="#contacts" class="mobile-link py-2 px-3 rounded-lg hover:bg-espresso/60 hover:text-amberGold transition-colors">Контакты</a>
+                <a href="#booking" class="mobile-link mt-2 text-center py-3 rounded-full bg-amberGold hover:bg-amberDark text-white font-semibold shadow-md transition-colors">
+                    Забронировать столик
+                </a>
+            </nav>
+        </div>
+    </header>
+
+    <!-- 2. Главный экран (Hero) -->
+    <section id="hero" class="relative pt-28 pb-16 sm:pt-36 sm:pb-24 lg:pt-40 lg:pb-28 overflow-hidden bg-gradient-to-b from-creamDark/60 to-cream">
+        <!-- Мягкий декоративный круг -->
+        <div class="absolute -top-24 -right-24 w-96 h-96 rounded-full bg-amberGold/10 blur-3xl pointer-events-none"></div>
+        <div class="absolute bottom-0 -left-24 w-80 h-80 rounded-full bg-espresso/5 blur-3xl pointer-events-none"></div>
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+                <!-- Левая текстовая колонка -->
+                <div class="lg:col-span-6 space-y-7 text-center lg:text-left">
+                    <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/80 border border-amberGold/30 text-amberDark text-xs font-semibold uppercase tracking-widest shadow-sm">
+                        <span class="w-1.5 h-1.5 rounded-full bg-amberGold"></span>
+                        пр. Ленина, 57 • Ковров
+                    </div>
+
+                    <h1 class="font-serif text-4xl sm:text-5xl lg:text-6xl font-bold text-espresso leading-[1.1]">
+                        Кафе «Миг» — <span class="text-amberDark italic">вкусные моменты</span> в сердце Коврова
+                    </h1>
+
+                    <p class="text-base sm:text-lg text-mutedText leading-relaxed max-w-xl mx-auto lg:mx-0">
+                        Уютное место с русской кухней, прохладными напитками и непринуждённой атмосферой. Идеально подходит для тёплого обеда, вечерней встречи с друзьями или торжественного банкета.
+                    </p>
+
+                    <!-- Кнопки действий -->
+                    <div class="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4 pt-1">
+                        <a href="#menu" class="w-full sm:w-auto px-8 py-4 rounded-full bg-espresso hover:bg-espressoLight text-cream text-sm font-semibold tracking-wide shadow-xl shadow-espresso/15 transition-all duration-200 hover:-translate-y-0.5 text-center">
+                            Смотреть меню
+                        </a>
+                        <a href="#booking" class="w-full sm:w-auto px-8 py-4 rounded-full bg-transparent hover:bg-amberGold/10 text-espresso border-2 border-amberGold text-sm font-semibold tracking-wide transition-all duration-200 text-center">
+                            Забронировать столик
+                        </a>
+                    </div>
+
+                    <!-- Компактные бейджи -->
+                    <div class="pt-4 flex flex-wrap items-center justify-center lg:justify-start gap-3">
+                        <div class="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-white border border-espresso/10 shadow-sm text-xs sm:text-sm font-medium text-espresso">
+                            <svg class="w-4 h-4 text-amberGold shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                <circle cx="12" cy="12" r="9"/><path stroke-linecap="round" d="M12 7v5l3 2"/>
+                            </svg>
+                            Ежедневно 10:00–23:00
+                        </div>
+                        <div class="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-white border border-espresso/10 shadow-sm text-xs sm:text-sm font-medium text-espresso">
+                            <svg class="w-4 h-4 text-amberGold shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M12 8c-2.2 0-4 .9-4 2s1.8 2 4 2 4 .9 4 2-1.8 2-4 2m0-10v12"/>
+                            </svg>
+                            Средний счёт ~350 ₽
+                        </div>
+                        <div class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-white border border-espresso/10 shadow-sm text-xs sm:text-sm font-medium text-espresso">
+                            <span class="text-amberGold text-base leading-none">★</span>
+                            Рейтинг 4.2
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Правая колонка: стильная заглушка для главного фото -->
+                <div class="lg:col-span-6">
+                    <div class="relative p-3 sm:p-4 rounded-[2rem] bg-white shadow-2xl shadow-espresso/10 border border-amberGold/20">
+                        <div class="photo-placeholder aspect-[4/3] sm:aspect-[16/12] rounded-[1.5rem] border-2 border-dashed border-amberGold/50 flex flex-col items-center justify-center p-6 text-center">
+                            <div class="w-16 h-16 rounded-2xl bg-amberGold/10 border border-amberGold/30 flex items-center justify-center mb-4 text-amberDark">
+                                <svg class="w-8 h-8" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M3 9a2 2 0 012-2h.93a2 2 0 001.664-.89l.812-1.22A2 2 0 0110.07 4h3.86a2 2 0 011.664.89l.812 1.22A2 2 0 0018.07 7H19a2 2 0 012 2v9a2 2 0 01-2 2H5a2 2 0 01-2-2V9z"/>
+                                    <circle cx="12" cy="13" r="3"/>
+                                </svg>
+                            </div>
+                            <span class="font-serif text-2xl sm:text-3xl font-semibold text-espresso/80 lowercase tracking-wide">место для фото</span>
+                            <span class="text-xs text-mutedText mt-2 uppercase tracking-widest">Главный зал кафе «Миг»</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 3. Преимущества / О нас -->
+    <section id="about" class="py-16 sm:py-24 bg-cream">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-2xl mx-auto mb-12 sm:mb-16">
+                <span class="text-amberDark text-xs font-semibold uppercase tracking-[0.25em]">О заведении</span>
+                <h2 class="font-serif text-3xl sm:text-4xl lg:text-5xl font-bold text-espresso mt-2">
+                    Почему гости выбирают «Миг»
+                </h2>
+                <div class="w-16 h-0.5 bg-amberGold mx-auto mt-5"></div>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+                <!-- Карточка 1 -->
+                <div class="group bg-white rounded-3xl p-7 border border-espresso/5 shadow-sm hover:shadow-xl hover:border-amberGold/30 transition-all duration-300">
+                    <div class="w-14 h-14 rounded-2xl bg-creamDark flex items-center justify-center text-amberDark mb-5 group-hover:bg-amberGold group-hover:text-white transition-colors">
+                        <svg class="w-7 h-7" fill="none" stroke="currentColor" stroke-width="1.7" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M12 6v6l4 2M4 12a8 8 0 1116 0 8 8 0 01-16 0z"/>
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M7 20h10M12 16v4"/>
+                        </svg>
+                    </div>
+                    <h3 class="font-serif text-2xl font-bold text-espresso mb-2.5">Русская кухня</h3>
+                    <p class="text-sm text-mutedText leading-relaxed">
+                        Традиционные домашние вкусы, сытные порции, прохладные напитки и приятный средний счёт от 350 ₽.
+                    </p>
+                </div>
+
+                <!-- Карточка 2 -->
+                <div class="group bg-white rounded-3xl p-7 border border-espresso/5 shadow-sm hover:shadow-xl hover:border-amberGold/30 transition-all duration-300">
+                    <div class="w-14 h-14 rounded-2xl bg-creamDark flex items-center justify-center text-amberDark mb-5 group-hover:bg-amberGold group-hover:text-white transition-colors">
+                        <svg class="w-7 h-7" fill="none" stroke="currentColor" stroke-width="1.7" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0z"/>
+                        </svg>
+                    </div>
+                    <h3 class="font-serif text-2xl font-bold text-espresso mb-2.5">Банкетный зал</h3>
+                    <p class="text-sm text-mutedText leading-relaxed">
+                        Просторный и уютный зал для свадеб, юбилеев, корпоративов и любых праздников большой компанией.
+                    </p>
+                </div>
+
+                <!-- Карточка 3 -->
+                <div class="group bg-white rounded-3xl p-7 border border-espresso/5 shadow-sm hover:shadow-xl hover:border-amberGold/30 transition-all duration-300">
+                    <div class="w-14 h-14 rounded-2xl bg-creamDark flex items-center justify-center text-amberDark mb-5 group-hover:bg-amberGold group-hover:text-white transition-colors">
+                        <svg class="w-7 h-7" fill="none" stroke="currentColor" stroke-width="1.7" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M13 16V6a1 1 0 00-1-1H4a1 1 0 00-1 1v10a1 1 0 001 1h1m8-1a1 1 0 01-1 1H9m4-1V8a1 1 0 011-1h2.586a1 1 0 01.707.293l3.414 3.414a1 1 0 01.293.707V16a1 1 0 01-1 1h-1m-6-1a1 1 0 001 1h1M5 17a2 2 0 104 0m-4 0a2 2 0 114 0m6 0a2 2 0 104 0m-4 0a2 2 0 114 0"/>
+                        </svg>
+                    </div>
+                    <h3 class="font-serif text-2xl font-bold text-espresso mb-2.5">Собственная доставка</h3>
+                    <p class="text-sm text-mutedText leading-relaxed">
+                        Своя курьерская служба по всему Коврову — привезём заказ быстро и аккуратно прямо к вашему столу.
+                    </p>
+                </div>
+
+                <!-- Карточка 4 -->
+                <div class="group bg-white rounded-3xl p-7 border border-espresso/5 shadow-sm hover:shadow-xl hover:border-amberGold/30 transition-all duration-300">
+                    <div class="w-14 h-14 rounded-2xl bg-creamDark flex items-center justify-center text-amberDark mb-5 group-hover:bg-amberGold group-hover:text-white transition-colors">
+                        <svg class="w-7 h-7" fill="none" stroke="currentColor" stroke-width="1.7" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z"/>
+                        </svg>
+                    </div>
+                    <h3 class="font-serif text-2xl font-bold text-espresso mb-2.5">На вынос и онлайн-оплата</h3>
+                    <p class="text-sm text-mutedText leading-relaxed">
+                        Удобный самовывоз (takeaway) по пути домой или на работу, оплата наличными или онлайн.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 4. Интерактивный блок «Меню» -->
+    <section id="menu" class="py-16 sm:py-24 bg-creamDark/70 border-y border-espresso/5">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-2xl mx-auto mb-10">
+                <span class="text-amberDark text-xs font-semibold uppercase tracking-[0.25em]">Наши разделы</span>
+                <h2 class="font-serif text-3xl sm:text-4xl lg:text-5xl font-bold text-espresso mt-2">
+                    Меню кафе «Миг»
+                </h2>
+                <p class="text-sm sm:text-base text-mutedText mt-3">
+                    Выберите интересующую категорию — актуальные позиции и цены появятся здесь сразу после загрузки.
+                </p>
+            </div>
+
+            <!-- Переключаемые вкладки категорий -->
+            <div class="flex flex-wrap justify-center gap-2.5 sm:gap-3 mb-10" role="tablist" aria-label="Категории меню">
+                <button type="button" data-tab="main" class="tab-btn active px-5 sm:px-6 py-2.5 sm:py-3 rounded-full border border-espresso/15 bg-white text-espresso text-xs sm:text-sm font-semibold transition-all duration-200 hover:border-amberGold">
+                    Основное меню
+                </button>
+                <button type="button" data-tab="banquet" class="tab-btn px-5 sm:px-6 py-2.5 sm:py-3 rounded-full border border-espresso/15 bg-white text-espresso text-xs sm:text-sm font-semibold transition-all duration-200 hover:border-amberGold">
+                    Банкетное меню
+                </button>
+                <button type="button" data-tab="takeaway" class="tab-btn px-5 sm:px-6 py-2.5 sm:py-3 rounded-full border border-espresso/15 bg-white text-espresso text-xs sm:text-sm font-semibold transition-all duration-200 hover:border-amberGold">
+                    На вынос
+                </button>
+                <button type="button" data-tab="drinks" class="tab-btn px-5 sm:px-6 py-2.5 sm:py-3 rounded-full border border-espresso/15 bg-white text-espresso text-xs sm:text-sm font-semibold transition-all duration-200 hover:border-amberGold">
+                    Напитки
+                </button>
+            </div>
+
+            <!-- Контент активной вкладки (заглушки «место для меню») -->
+            <div id="menuContent" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <!-- Заполняется динамически через JS -->
+            </div>
+        </div>
+    </section>
+
+    <!-- 5. Банкетный зал (тёмная акцентная секция) -->
+    <section id="banquet" class="py-16 sm:py-24 bg-espresso text-cream relative overflow-hidden">
+        <div class="absolute top-0 right-0 w-96 h-96 rounded-full bg-amberGold/10 blur-3xl pointer-events-none"></div>
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center">
+                <!-- Текстовый блок -->
+                <div class="lg:col-span-6 space-y-6">
+                    <span class="text-amberGold text-xs font-semibold uppercase tracking-[0.25em]">Для особых событий</span>
+                    <h2 class="font-serif text-3xl sm:text-4xl lg:text-5xl font-bold leading-tight text-white">
+                        Банкетный зал для ваших праздников
+                    </h2>
+                    <p class="text-cream/75 text-sm sm:text-base leading-relaxed">
+                        Кафе «Миг» располагает уютным банкетным залом, идеально подходящим для проведения свадеб, юбилеев, дней рождения, выпускных и корпоративных вечеров в Коврове.
+                    </p>
+
+                    <ul class="space-y-3.5 pt-2">
+                        <li class="flex items-start gap-3">
+                            <span class="w-6 h-6 rounded-full bg-amberGold/20 text-amberGold flex items-center justify-center shrink-0 mt-0.5">
+                                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+                            </span>
+                            <span class="text-sm sm:text-base text-cream/90">Комфортная посадка для больших и камерных компаний</span>
+                        </li>
+                        <li class="flex items-start gap-3">
+                            <span class="w-6 h-6 rounded-full bg-amberGold/20 text-amberGold flex items-center justify-center shrink-0 mt-0.5">
+                                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+                            </span>
+                            <span class="text-sm sm:text-base text-cream/90">Индивидуальный подбор банкетного меню русской кухни</span>
+                        </li>
+                        <li class="flex items-start gap-3">
+                            <span class="w-6 h-6 rounded-full bg-amberGold/20 text-amberGold flex items-center justify-center shrink-0 mt-0.5">
+                                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+                            </span>
+                            <span class="text-sm sm:text-base text-cream/90">Удобное расположение рядом с площадью 200-летия города</span>
+                        </li>
+                    </ul>
+
+                    <div class="pt-4">
+                        <a href="#booking" class="inline-flex items-center gap-2 px-8 py-4 rounded-full bg-amberGold hover:bg-amberDark text-white text-sm font-semibold shadow-xl shadow-amberGold/20 transition-all duration-200 hover:-translate-y-0.5">
+                            Узнать условия банкета
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M17 8l4 4m0 0l-4 4m4-4H3"/></svg>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Заглушка фото банкетного зала -->
+                <div class="lg:col-span-6">
+                    <div class="p-3 sm:p-4 rounded-[2rem] bg-espressoLight border border-amberGold/25 shadow-2xl">
+                        <div class="photo-placeholder-dark aspect-[4/3] rounded-[1.5rem] border-2 border-dashed border-amberGold/45 flex flex-col items-center justify-center p-6 text-center">
+                            <div class="w-16 h-16 rounded-2xl bg-amberGold/15 border border-amberGold/30 flex items-center justify-center mb-4 text-amberGold">
+                                <svg class="w-8 h-8" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M3 9a2 2 0 012-2h.93a2 2 0 001.664-.89l.812-1.22A2 2 0 0110.07 4h3.86a2 2 0 011.664.89l.812 1.22A2 2 0 0018.07 7H19a2 2 0 012 2v9a2 2 0 01-2 2H5a2 2 0 01-2-2V9z"/>
+                                    <circle cx="12" cy="13" r="3"/>
+                                </svg>
+                            </div>
+                            <span class="font-serif text-2xl sm:text-3xl font-semibold text-cream/90 lowercase tracking-wide">место для фото</span>
+                            <span class="text-xs text-amberGold/80 mt-2 uppercase tracking-widest">Банкетный зал</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 6. Галерея атмосферы -->
+    <section id="gallery" class="py-16 sm:py-24 bg-cream">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col sm:flex-row sm:items-end justify-between mb-12 gap-4">
+                <div>
+                    <span class="text-amberDark text-xs font-semibold uppercase tracking-[0.25em]">Интерьер и детали</span>
+                    <h2 class="font-serif text-3xl sm:text-4xl lg:text-5xl font-bold text-espresso mt-2">
+                        Атмосфера кафе
+                    </h2>
+                </div>
+                <p class="text-sm text-mutedText max-w-sm">
+                    Здесь разместятся фотографии интерьера, уютных столиков, банкетного зала и службы доставки.
+                </p>
+            </div>
+
+            <!-- Асимметричная сетка из 5 карточек-заглушек -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 auto-rows-[220px] sm:auto-rows-[240px]">
+                <!-- Крупная карточка 2x2 на десктопе -->
+                <div class="sm:col-span-2 lg:col-span-2 lg:row-span-2 photo-placeholder rounded-3xl border-2 border-dashed border-amberGold/45 bg-white/70 flex flex-col items-center justify-center p-6 text-center shadow-sm">
+                    <svg class="w-9 h-9 text-amberDark/80 mb-3" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24">
+                        <rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="8.5" cy="8.5" r="1.5"/><path stroke-linecap="round" stroke-linejoin="round" d="M21 15l-5-5L5 21"/>
+                    </svg>
+                    <span class="font-serif text-2xl sm:text-3xl font-semibold text-espresso/80 lowercase">место для фото</span>
+                    <span class="text-[11px] uppercase tracking-widest text-mutedText mt-1.5">Основной зал</span>
+                </div>
+
+                <!-- Карточка 2 -->
+                <div class="photo-placeholder rounded-3xl border-2 border-dashed border-amberGold/45 bg-white/70 flex flex-col items-center justify-center p-5 text-center shadow-sm">
+                    <svg class="w-7 h-7 text-amberDark/80 mb-2" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24">
+                        <rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="8.5" cy="8.5" r="1.5"/><path stroke-linecap="round" stroke-linejoin="round" d="M21 15l-5-5L5 21"/>
+                    </svg>
+                    <span class="font-serif text-xl font-semibold text-espresso/80 lowercase">место для фото</span>
+                    <span class="text-[10px] uppercase tracking-widest text-mutedText mt-1">Уютные столики</span>
+                </div>
+
+                <!-- Карточка 3 -->
+                <div class="photo-placeholder rounded-3xl border-2 border-dashed border-amberGold/45 bg-white/70 flex flex-col items-center justify-center p-5 text-center shadow-sm">
+                    <svg class="w-7 h-7 text-amberDark/80 mb-2" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24">
+                        <rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="8.5" cy="8.5" r="1.5"/><path stroke-linecap="round" stroke-linejoin="round" d="M21 15l-5-5L5 21"/>
+                    </svg>
+                    <span class="font-serif text-xl font-semibold text-espresso/80 lowercase">место для фото</span>
+                    <span class="text-[10px] uppercase tracking-widest text-mutedText mt-1">Сервировка</span>
+                </div>
+
+                <!-- Карточка 4 -->
+                <div class="photo-placeholder rounded-3xl border-2 border-dashed border-amberGold/45 bg-white/70 flex flex-col items-center justify-center p-5 text-center shadow-sm">
+                    <svg class="w-7 h-7 text-amberDark/80 mb-2" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24">
+                        <rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="8.5" cy="8.5" r="1.5"/><path stroke-linecap="round" stroke-linejoin="round" d="M21 15l-5-5L5 21"/>
+                    </svg>
+                    <span class="font-serif text-xl font-semibold text-espresso/80 lowercase">место для фото</span>
+                    <span class="text-[10px] uppercase tracking-widest text-mutedText mt-1">Доставка</span>
+                </div>
+
+                <!-- Карточка 5 -->
+                <div class="photo-placeholder rounded-3xl border-2 border-dashed border-amberGold/45 bg-white/70 flex flex-col items-center justify-center p-5 text-center shadow-sm">
+                    <svg class="w-7 h-7 text-amberDark/80 mb-2" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24">
+                        <rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="8.5" cy="8.5" r="1.5"/><path stroke-linecap="round" stroke-linejoin="round" d="M21 15l-5-5L5 21"/>
+                    </svg>
+                    <span class="font-serif text-xl font-semibold text-espresso/80 lowercase">место для фото</span>
+                    <span class="text-[10px] uppercase tracking-widest text-mutedText mt-1">Входная группа</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 7. Бронирование столика / обратная связь -->
+    <section id="booking" class="py-16 sm:py-24 bg-creamDark/80 border-t border-espresso/5">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="bg-white rounded-[2.5rem] p-6 sm:p-10 lg:p-12 shadow-xl shadow-espresso/5 border border-amberGold/20">
+                <div class="text-center max-w-xl mx-auto mb-9">
+                    <span class="text-amberDark text-xs font-semibold uppercase tracking-[0.25em]">Онлайн-заявка</span>
+                    <h2 class="font-serif text-3xl sm:text-4xl font-bold text-espresso mt-2">
+                        Забронировать столик
+                    </h2>
+                    <p class="text-sm text-mutedText mt-2">
+                        Оставьте заявку на бронь столика или обсуждение банкета — администратор свяжется с вами для подтверждения.
+                    </p>
+                </div>
+
+                <form id="bookingForm" class="space-y-5">
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                        <div>
+                            <label for="guestName" class="block text-xs font-semibold uppercase tracking-wider text-espresso/80 mb-2">Ваше имя *</label>
+                            <input type="text" id="guestName" required placeholder="Александр" class="w-full px-4 py-3.5 rounded-2xl bg-cream/60 border border-espresso/15 text-espresso text-sm focus:outline-none focus:border-amberGold focus:ring-2 focus:ring-amberGold/20 transition-all">
+                        </div>
+                        <div>
+                            <label for="guestPhone" class="block text-xs font-semibold uppercase tracking-wider text-espresso/80 mb-2">Телефон *</label>
+                            <input type="tel" id="guestPhone" required placeholder="+7 (910) 000-00-00" class="w-full px-4 py-3.5 rounded-2xl bg-cream/60 border border-espresso/15 text-espresso text-sm focus:outline-none focus:border-amberGold focus:ring-2 focus:ring-amberGold/20 transition-all">
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-5">
+                        <div>
+                            <label for="guestDate" class="block text-xs font-semibold uppercase tracking-wider text-espresso/80 mb-2">Дата *</label>
+                            <input type="date" id="guestDate" required class="w-full px-4 py-3.5 rounded-2xl bg-cream/60 border border-espresso/15 text-espresso text-sm focus:outline-none focus:border-amberGold focus:ring-2 focus:ring-amberGold/20 transition-all">
+                        </div>
+                        <div>
+                            <label for="guestTime" class="block text-xs font-semibold uppercase tracking-wider text-espresso/80 mb-2">Время *</label>
+                            <input type="time" id="guestTime" required value="18:00" min="10:00" max="22:30" class="w-full px-4 py-3.5 rounded-2xl bg-cream/60 border border-espresso/15 text-espresso text-sm focus:outline-none focus:border-amberGold focus:ring-2 focus:ring-amberGold/20 transition-all">
+                        </div>
+                        <div>
+                            <label for="guestCount" class="block text-xs font-semibold uppercase tracking-wider text-espresso/80 mb-2">Количество гостей</label>
+                            <select id="guestCount" class="w-full px-4 py-3.5 rounded-2xl bg-cream/60 border border-espresso/15 text-espresso text-sm focus:outline-none focus:border-amberGold focus:ring-2 focus:ring-amberGold/20 transition-all">
+                                <option value="2">2 гостя</option>
+                                <option value="3">3 гостя</option>
+                                <option value="4" selected>4 гостя</option>
+                                <option value="6">6 гостей</option>
+                                <option value="banquet">Банкет (от 10 гостей)</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div>
+                        <label for="guestComment" class="block text-xs font-semibold uppercase tracking-wider text-espresso/80 mb-2">Комментарий</label>
+                        <textarea id="guestComment" rows="3" placeholder="Пожелания по столику или вопросу проведения банкета..." class="w-full px-4 py-3.5 rounded-2xl bg-cream/60 border border-espresso/15 text-espresso text-sm focus:outline-none focus:border-amberGold focus:ring-2 focus:ring-amberGold/20 transition-all resize-none"></textarea>
+                    </div>
+
+                    <div class="pt-2 text-center">
+                        <button type="submit" class="w-full sm:w-auto px-12 py-4 rounded-full bg-amberGold hover:bg-amberDark text-white text-sm font-semibold tracking-wide shadow-xl shadow-amberGold/25 transition-all duration-200 hover:-translate-y-0.5">
+                            Отправить заявку
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- 8. Контакты и футер -->
+    <footer id="contacts" class="bg-espresso text-cream pt-16 pb-10 border-t border-amberGold/20">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-10 pb-12 border-b border-cream/10">
+                <!-- Бренд -->
+                <div class="lg:col-span-4 space-y-4">
+                    <div class="flex items-center gap-3">
+                        <div class="w-10 h-10 rounded-full border border-amberGold/70 flex items-center justify-center bg-espressoLight">
+                            <span class="font-serif text-xl font-bold text-amberGold">М</span>
+                        </div>
+                        <span class="font-serif text-3xl font-bold tracking-[0.2em] text-cream uppercase">МИГ</span>
+                    </div>
+                    <p class="text-sm text-cream/70 leading-relaxed max-w-xs">
+                        Уютное кафе с русской кухней, банкетным залом и собственной доставкой в городе Ковров.
+                    </p>
+                    <div class="inline-flex items-center gap-1.5 text-sm text-amberGold font-medium">
+                        <span>★</span> Рейтинг гостей: 4.2
+                    </div>
+                </div>
+
+                <!-- Адрес и время -->
+                <div class="lg:col-span-4 space-y-4">
+                    <h3 class="font-serif text-2xl font-bold text-white">Адрес и режим работы</h3>
+                    <div class="space-y-2 text-sm text-cream/80">
+                        <p class="font-medium text-white">пр. Ленина, 57 (1 этаж)</p>
+                        <p>г. Ковров, Владимирская область, 601910</p>
+                        <p class="text-cream/60 text-xs">Рядом с площадью 200-летия города Коврова</p>
+                        <p class="pt-2 text-amberGold font-medium">Ежедневно с 10:00 до 23:00</p>
+                    </div>
+                    <div class="pt-1">
+                        <a href="https://yandex.ru/maps/?text=Ковров,+пр.+Ленина,+57" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-full border border-amberGold/60 text-amberGold hover:bg-amberGold hover:text-white text-xs font-semibold uppercase tracking-wider transition-all">
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/>
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/>
+                            </svg>
+                            Построить маршрут
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Телефоны -->
+                <div class="lg:col-span-4 space-y-4">
+                    <h3 class="font-serif text-2xl font-bold text-white">Телефоны для связи</h3>
+                    <div class="space-y-3">
+                        <a href="tel:+74923234486" class="flex items-center gap-3 text-lg font-medium text-cream hover:text-amberGold transition-colors">
+                            <span class="w-9 h-9 rounded-xl bg-espressoLight border border-amberGold/25 flex items-center justify-center text-amberGold">
+                                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"/></svg>
+                            </span>
+                            +7 (49232) 3-44-86
+                        </a>
+                        <a href="tel:+79106750598" class="flex items-center gap-3 text-lg font-medium text-cream hover:text-amberGold transition-colors">
+                            <span class="w-9 h-9 rounded-xl bg-espressoLight border border-amberGold/25 flex items-center justify-center text-amberGold">
+                                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"/></svg>
+                            </span>
+                            +7 (910) 675-05-98
+                        </a>
+                    </div>
+                    <p class="text-xs text-cream/55 pt-1">
+                        Оплата наличными и онлайн • Доставка и самовывоз
+                    </p>
+                </div>
+            </div>
+
+            <div class="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-cream/50">
+                <p>© 2026 Кафе «Миг», г. Ковров. Все права защищены.</p>
+                <p>Дизайн-прототип без финальных фото и позиций меню</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Модальное окно успешной отправки заявки -->
+    <div id="successModal" class="fixed inset-0 z-[100] hidden items-center justify-center bg-espresso/75 backdrop-blur-sm p-4">
+        <div class="bg-white rounded-3xl max-w-md w-full p-8 text-center shadow-2xl border border-amberGold/30 animate-fade-in">
+            <div class="w-16 h-16 rounded-full bg-amberGold/15 text-amberDark flex items-center justify-center mx-auto mb-5">
+                <svg class="w-8 h-8" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/>
+                </svg>
+            </div>
+            <h3 class="font-serif text-3xl font-bold text-espresso mb-2">Заявка принята!</h3>
+            <p id="successModalText" class="text-sm text-mutedText leading-relaxed mb-7">
+                Спасибо! Администратор кафе «Миг» свяжется с вами в ближайшее время для подтверждения брони.
+            </p>
+            <button id="closeModalBtn" type="button" class="w-full py-3.5 rounded-full bg-espresso hover:bg-espressoLight text-white text-sm font-semibold transition-colors">
+                Отлично
+            </button>
+        </div>
+    </div>
+
+    <script>
+        // Данные категорий меню (строго заглушки «место для меню»)
+        const menuCategories = {
+            main: [
+                { subtitle: 'Раздел 1' },
+                { subtitle: 'Раздел 2' },
+                { subtitle: 'Раздел 3' }
+            ],
+            banquet: [
+                { subtitle: 'Праздничные предложения' },
+                { subtitle: 'Закуски для компании' },
+                { subtitle: 'Горячее на банкет' }
+            ],
+            takeaway: [
+                { subtitle: 'Формат с собой' },
+                { subtitle: 'Доставка по Коврову' },
+                { subtitle: 'Наборы на компанию' }
+            ],
+            drinks: [
+                { subtitle: 'Прохладные напитки' },
+                { subtitle: 'Чай и кофе' },
+                { subtitle: 'Барная карта' }
+            ]
+        };
+
+        const menuContent = document.getElementById('menuContent');
+        const tabButtons = document.querySelectorAll('.tab-btn');
+
+        function renderMenuCards(categoryKey) {
+            const items = menuCategories[categoryKey] || menuCategories.main;
+            menuContent.innerHTML = items.map(item => `
+                <div class="animate-fade-in photo-placeholder bg-white rounded-3xl border-2 border-dashed border-amberGold/45 p-8 sm:p-10 flex flex-col items-center justify-center text-center min-h-[240px] shadow-sm">
+                    <div class="w-12 h-12 rounded-2xl bg-amberGold/10 border border-amberGold/25 flex items-center justify-center text-amberDark mb-4">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9h6m-6 4h4"/>
+                        </svg>
+                    </div>
+                    <span class="font-serif text-2xl sm:text-3xl font-semibold text-espresso/85 lowercase">место для меню</span>
+                    <span class="text-xs uppercase tracking-widest text-mutedText mt-2">${item.subtitle}</span>
+                </div>
+            `).join('');
+        }
+
+        // Инициализация первой вкладки
+        renderMenuCards('main');
+
+        tabButtons.forEach(btn => {
+            btn.addEventListener('click', () => {
+                tabButtons.forEach(b => b.classList.remove('active'));
+                btn.classList.add('active');
+                renderMenuCards(btn.dataset.tab);
+            });
+        });
+
+        // Мобильное меню
+        const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+        const mobileMenu = document.getElementById('mobileMenu');
+        const burgerIcon = document.getElementById('burgerIcon');
+        const closeIcon = document.getElementById('closeIcon');
+        const mobileLinks = document.querySelectorAll('.mobile-link');
+
+        function toggleMobileMenu() {
+            const isHidden = mobileMenu.classList.contains('hidden');
+            mobileMenu.classList.toggle('hidden');
+            burgerIcon.classList.toggle('hidden', isHidden);
+            closeIcon.classList.toggle('hidden', !isHidden);
+        }
+
+        mobileMenuBtn.addEventListener('click', toggleMobileMenu);
+        mobileLinks.forEach(link => {
+            link.addEventListener('click', () => {
+                if (!mobileMenu.classList.contains('hidden')) {
+                    toggleMobileMenu();
+                }
+            });
+        });
+
+        // Установка минимальной даты бронирования на сегодня
+        const dateInput = document.getElementById('guestDate');
+        if (dateInput) {
+            const today = new Date().toISOString().split('T')[0];
+            dateInput.value = today;
+            dateInput.min = today;
+        }
+
+        // Обработка формы бронирования и модального окна
+        const bookingForm = document.getElementById('bookingForm');
+        const successModal = document.getElementById('successModal');
+        const successModalText = document.getElementById('successModalText');
+        const closeModalBtn = document.getElementById('closeModalBtn');
+
+        bookingForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            const name = document.getElementById('guestName').value.trim();
+            const date = document.getElementById('guestDate').value;
+            const time = document.getElementById('guestTime').value;
+
+            successModalText.textContent = `${name}, ваша заявка на ${date} в ${time} успешно отправлена! Администратор кафе «Миг» скоро свяжется с вами для подтверждения.`;
+            successModal.classList.remove('hidden');
+            successModal.classList.add('flex');
+            bookingForm.reset();
+            if (dateInput) {
+                dateInput.value = new Date().toISOString().split('T')[0];
+            }
+        });
+
+        closeModalBtn.addEventListener('click', () => {
+            successModal.classList.add('hidden');
+            successModal.classList.remove('flex');
+        });
+
+        successModal.addEventListener('click', (e) => {
+            if (e.target === successModal) {
+                successModal.classList.add('hidden');
+                successModal.classList.remove('flex');
+            }
+        });
+    </script>
+</body>
+</html>
